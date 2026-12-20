@@ -19,6 +19,17 @@
 
 Für SFTP Host, Port, Benutzer, Zielpfad, privaten Schlüssel, Timeout und geprüften SHA256-Hostfingerabdruck hinterlegen. Verbindung testen und neue Datei auf dem Ziel nachweisen. SMB/NFS zuerst auf dem Host einbinden, vorgesehenen Ordner in Docker unter /data/external-backups verfügbar machen und das eingebundene Ziel konfigurieren. Vor dem Schreiben tatsächlichen Mount prüfen: Ein leerer Mountordner kann lokal sein.
 
+## Welche Prüfung verändert Daten?
+
+| Aktion | Was passiert? |
+|---|---|
+| Prüfen | Prüft das gewählte Archiv, bei Bedarf mit Entschlüsselung, Prüfsummen und Archivstruktur. Kein Datenbankimport. |
+| Automatischer Wiederherstellungstest | Importiert die Datenbank der jüngsten Sicherung in eine temporäre Datenbank, liest die Benutzertabelle und entpackt die enthaltenen Datenverzeichnisse zur Prüfung. Ersetzt keine produktiven Daten. |
+| Wiederherstellen | Ersetzt Datenbank und gesicherte Verzeichnisse durch den gewählten Stand. Neuere Änderungen können verloren gehen. |
+
+Ein erfolgreicher Test belegt weder eine funktionierende SSO-Anmeldung noch einen vollständigen Dateitransfer. Prüfe beides auf einer isolierten Kopie. Sichere externe Storages separat. Zur Entschlüsselung auf einer anderen Installation benötigst du den ursprünglichen Schlüssel aus `/data/backup.key`. Ersetze den Schlüssel eines laufenden Systems nicht.
+
+
 ## Wiederherstellen
 
 Schreibzugriffe pausieren, aktuellen Stand sichern und vertrauenswürdiges Archiv zuerst isoliert testen. Unter Backups exakten Dateinamen wählen, prüfen und Wiederherstellen erst im Wartungsfenster bestätigen. Unterbrechung einplanen. Anmeldung, Benutzer, Rollen, Storage-IDs, ACL-Reihenfolge, Dateiprüfsummen, Dienste und vollständigen Transfer prüfen. Bei Fehler beide Stände erhalten und Auftragsprotokoll vor erneutem Versuch auswerten.

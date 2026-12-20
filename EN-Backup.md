@@ -19,6 +19,17 @@
 
 For SFTP configure host, port, user, remote path, private key, timeout and verified SHA256 server fingerprint. Test the connection and verify a new file on the destination. For SMB/NFS mount on the host first, expose the intended directory under /data/external-backups in Docker and select the mounted target in Configuration. Confirm the remote mount is present before writing: an empty mount directory may be local.
 
+## Which checks change data?
+
+| Action | What happens? |
+|---|---|
+| Verify | Checks the selected archive, including decryption when needed, checksums and archive structure. No database import. |
+| Automatic restore rehearsal | Imports the latest backup into a temporary database, queries the users table and extracts the included data directories for validation. Does not replace production data. |
+| Restore | Replaces the database and backed-up directories with the selected state. More recent changes can be lost. |
+
+A successful rehearsal does not demonstrate SSO login or an end-to-end file transfer. Test both on an isolated copy. Back up external storage separately. Decrypting on another installation requires the original key from `/data/backup.key`. Do not replace the key of a running system.
+
+
 ## Restore
 
 Pause writes, save the current state and test the trusted archive on an isolated copy first. In Backups select the exact filename, verify it, then confirm Restore only during maintenance. Expect interruption. Check login, users, roles, storage IDs, ACL order, file hashes, service status and a complete transfer. If it fails, keep both copies and investigate the job log before retrying.

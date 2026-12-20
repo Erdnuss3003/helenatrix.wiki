@@ -31,6 +31,67 @@ Die alte Drei-Container-Installation nutzt getrennte Volumes. Ihre Datenbank nic
 
 Notiere die laufende Image-ID und den Volumenamen. Erstelle eine Sicherung, prüfe sie und kopiere sie vom Host. Brich bei fehlgeschlagener Prüfung ab. Prüfe nach dem Wechsel Anmeldung, Speicher und einen Download mit bekannter Prüfsumme.
 
+## Rollback mit Docker CLI
+
+Nur für die unveränderte CLI-Installation aus dem Wiki. Vorher **alle** Schreibzugriffe stoppen, Backup extern prüfen und Platz für eine vollständige Kopie einplanen. Containername helenatrix und Volume helenatrix-data prüfen. Die Namen helenatrix-before, helenatrix-failed und das lokale Image-Tag müssen frei sein. Jeden Block separat in Bash ausführen. Bei Fehlern abbrechen, keine unvollständige Kopie verwenden.
+
+~~~bash
+# Before upgrade
+set -eu
+old=$(docker inspect -f '{{.Image}}' helenatrix)
+docker image tag "$old" helenatrix-local:before-upgrade
+docker stop -t 60 helenatrix
+docker run --rm --network none --user 0 --entrypoint sh \
+  --mount type=volume,src=helenatrix-data,dst=/source,readonly \
+  --mount type=volume,src=helenatrix-before,dst=/copy \
+  "$old" -ec 'test -d /source/mysql && test -s /source/backup.key &&
+    test -z "$(ls -A /copy)" && cp -a /source/. /copy/ && sync'
+~~~
+
+Erst nach erfolgreicher Kopie den alten Container umbenennen (docker rename helenatrix helenatrix-previous), seine Neustartregel mit docker update --restart=no helenatrix-previous deaktivieren und das Update unter dem Namen helenatrix starten. **Nur bei fehlgeschlagenem Update** den nächsten Block ausführen. Änderungen seit der Kopie werden nicht übernommen.
+
+~~~bash
+# Only if rollback is needed
+set -eu
+docker volume inspect helenatrix-before >/dev/null
+docker run --rm --network none --user 0 --entrypoint sh \
+  -v helenatrix-before:/copy:ro helenatrix-local:before-upgrade \
+  -ec 'test -d /copy/mysql && test -s /copy/backup.key'
+docker stop -t 60 helenatrix
+docker rename helenatrix helenatrix-failed
+docker update --restart=no helenatrix-failed
+docker run -d --name helenatrix --restart unless-stopped --stop-timeout 60 \
+  --network host -e TZ=Europe/Berlin -v helenatrix-before:/data \
+  helenatrix-local:before-upgrade
+docker inspect -f '{{.State.Health.Status}}' helenatrix
+docker logs --tail 50 helenatrix
+~~~
+
+Warte auf healthy und prüfe Login, ACLs und einen Download. Die aktualisierten Daten bleiben im ursprünglichen Volume. Dokumentiere helenatrix-before als jetzt aktives Volume.
+
+### Compose statt CLI
+
+Verwende das ursprüngliche Projekt. Stoppe den Dienst, stelle den vorab geprüften Snapshot in einem separaten Volume bereit und setze dessen Namen und den alten Image-Digest in der Shell. Nutze dieselbe Override-Datei auch bei späteren Starts.
+
+~~~yaml
+# rollback.yaml
+volumes:
+  data:
+    external: true
+    name: ${ROLLBACK_VOLUME:?Required}
+~~~
+
+~~~bash
+set -eu
+docker compose -f compose.aio.yaml stop
+docker volume inspect "${ROLLBACK_VOLUME:?Required}" >/dev/null
+export HELENATRIX_IMAGE="${PREVIOUS_IMAGE_DIGEST:?Use repository@sha256:digest}"
+docker compose -f compose.aio.yaml -f rollback.yaml config --quiet
+docker compose -f compose.aio.yaml -f rollback.yaml up -d --no-build
+docker compose -f compose.aio.yaml -f rollback.yaml ps
+~~~
+
+
 ---
 
 [Sicherung und Wiederherstellung](https://github.com/Erdnuss3003/helenatrix/wiki/DE-Backup) · [Sicherheit und Fehlerbehebung](https://github.com/Erdnuss3003/helenatrix/wiki/DE-Security)

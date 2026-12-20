@@ -1,5 +1,9 @@
 # Helenatrix · Public Beta v0.9.0.4
 
+**English:** Screenshots use sample data. The English screenshots preview the translation changes after v0.9.0.4. That release still defaults to German. In the revised source, English is the default when no valid language cookie exists. Change it in Configuration → Language.
+
+**Deutsch:** Die Bilder zeigen Beispieldaten. Die englischen Screenshots enthalten bereits die Übersetzungen nach v0.9.0.4. Diese Release-Version startet noch auf Deutsch. Im überarbeiteten Quellcode ist Englisch voreingestellt, wenn kein gültiges Sprach-Cookie vorhanden ist. Die Auswahl findest du unter Konfiguration → Sprache.
+
 **[English](https://github.com/Erdnuss3003/helenatrix/wiki/EN-Install) · [Deutsch](https://github.com/Erdnuss3003/helenatrix/wiki/DE-Install)**
 
 [GitHub](https://github.com/Erdnuss3003/helenatrix) · [Docker Hub](https://hub.docker.com/r/erdnuss3003/helenatrix) · [Release notes](https://github.com/Erdnuss3003/helenatrix/releases/tag/v0.9.0.4)

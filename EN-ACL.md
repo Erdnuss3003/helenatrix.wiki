@@ -11,7 +11,7 @@
 - TFTP uses the matching rule to choose storage. Select a concrete target. For FTP, FTPS and SFTP the account root, account permissions and storage restrictions still apply.
 ## Acceptance test
 
-1. Upload hello.txt to a test storage through the web console. Permit only TFTP download from one test device to that storage. Replace the documentation address below with your server.
+1. Upload hello.txt to **Firmware**. Add the enabled rules shown above: **Block one device** for 192.0.2.25 first, then **Allow firmware** for 192.0.2.0/24. Select only TFTP download on both rules. Save and test from 192.0.2.26. Substitute your isolated test network for the example addresses; 192.0.2.10 is the server.
 
 ~~~bash
 curl --fail --max-time 30 tftp://192.0.2.10/hello.txt -o received.txt

@@ -11,7 +11,7 @@
 - Bei TFTP bestimmt die passende Regel das Ziel. Wähle einen konkreten Storage. Bei FTP, FTPS und SFTP gelten zusätzlich Kontenverzeichnis, Kontenrechte und Storage-Grenzen.
 ## Abnahmetest
 
-1. Über die Weboberfläche hello.txt in einen Testspeicher hochladen. Nur TFTP-Download von einem Testgerät auf diesen Storage erlauben. Die Beispieladresse unten durch den Server ersetzen.
+1. Lade hello.txt in den Testspeicher **Firmware**. Lege die beiden aktivierten Regeln wie im Bild an: zuerst **Einzelgerät sperren** für 192.0.2.25, danach **Firmware freigeben** für 192.0.2.0/24. Beide gelten nur für TFTP-Download. Speichere und teste von 192.0.2.26 aus. Ersetze die Beispieladressen durch dein isoliertes Testnetz; 192.0.2.10 ist der Server.
 
 ~~~bash
 curl --fail --max-time 30 tftp://192.0.2.10/hello.txt -o received.txt
