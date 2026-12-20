@@ -1,0 +1,1 @@
+[Helenatrix](https://github.com/Erdnuss3003/helenatrix) · [Wiki](https://github.com/Erdnuss3003/helenatrix/wiki/Home) · [AGPL-3.0-only](https://github.com/Erdnuss3003/helenatrix/blob/v0.9.0.4/LICENSE)
