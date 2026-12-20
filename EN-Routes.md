@@ -76,6 +76,12 @@ Send both **X-Helenatrix-Confirm** with the corresponding value below and a fres
 Use action create for a new backup, verify with name for a check, restore with name for recovery. Never grant restore rights to a monitoring token.
 
 
+## Identify a backup job
+
+![Identify a backup job](https://raw.githubusercontent.com/wiki/Erdnuss3003/helenatrix/images/en-backups.png)
+
+After starting a job compare `GET backups/operation` with the background task in the UI. Check the new archive name in the list after completion. If a timeout occurs, read the status before resubmitting.
+
 ---
 
 [API examples and authentication](https://github.com/Erdnuss3003/helenatrix/wiki/EN-API)

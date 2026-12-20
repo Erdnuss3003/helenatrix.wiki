@@ -2,7 +2,7 @@
 
 # Users and administration
 
-![Users and administration](https://raw.githubusercontent.com/Erdnuss3003/helenatrix/5f28649a21b9f933df9b9e30e233ec07faba7776/docs/screenshots/dashboard.png)
+![Users and administration](https://raw.githubusercontent.com/wiki/Erdnuss3003/helenatrix/images/en-users.png)
 
 ## Accounts
 
@@ -13,6 +13,10 @@
 
 Daily: compare completed transfers with scheduled jobs, investigate failures and check the age of both backup and restore test. Weekly: verify free space, access rules, certificates and expiring tokens. After changes: test one allowed and one denied operation.
 
+
+## Verify a user account
+
+Create a test account of type User. Sign in in a private window and check that user administration is unavailable. Disable the account in the administrator window and attempt a fresh login. It must fail.
 
 ---
 

@@ -47,6 +47,12 @@ ssh -N -L 127.0.0.1:18080:127.0.0.1:8080 user@server
 Create a named local administrator, store the password separately and configure HTTPS. If setup appears on an existing instance, **stop** and verify the volume before creating an account.
 
 
+## First administrator account
+
+![First administrator account](https://raw.githubusercontent.com/wiki/Erdnuss3003/helenatrix/images/en-setup.png)
+
+Enter the display name and login separately. Sign out and sign back in with the login. Before putting the server into service, run “docker restart helenatrix” for the CLI example. Wait for healthy and verify the same account works. If setup appears again, inspect the /data mount.
+
 ---
 
 [Ports and HTTPS](https://github.com/Erdnuss3003/helenatrix/wiki/EN-Network)

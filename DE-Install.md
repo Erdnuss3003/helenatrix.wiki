@@ -47,6 +47,12 @@ ssh -N -L 127.0.0.1:18080:127.0.0.1:8080 user@server
 Lege ein persönliches lokales Administratorkonto an, hinterlege das Passwort sicher und richte HTTPS ein. Erscheint bei einem bestehenden System die Ersteinrichtung, **brich ab** und überprüfe zuerst das Volume.
 
 
+## Erstes Administratorkonto
+
+![Erstes Administratorkonto](https://raw.githubusercontent.com/wiki/Erdnuss3003/helenatrix/images/de-setup.png)
+
+Trage Anzeigename und Anmeldename getrennt ein. Melde dich ab und mit dem Anmeldenamen erneut an. Starte den Container vor der ersten Nutzung mit „docker restart helenatrix“ neu (CLI-Beispiel). Warte auf „healthy“ und prüfe, ob dasselbe Konto funktioniert. Erscheint der Einrichtungsdialog erneut, prüfe die Einbindung von /data.
+
 ---
 
 [Ports und HTTPS](https://github.com/Erdnuss3003/helenatrix/wiki/DE-Network)

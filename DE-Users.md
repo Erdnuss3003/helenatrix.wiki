@@ -2,7 +2,7 @@
 
 # Benutzer und Administration
 
-![Benutzer und Administration](https://raw.githubusercontent.com/Erdnuss3003/helenatrix/5f28649a21b9f933df9b9e30e233ec07faba7776/docs/screenshots/dashboard.png)
+![Benutzer und Administration](https://raw.githubusercontent.com/wiki/Erdnuss3003/helenatrix/images/de-users.png)
 
 ## Konten
 
@@ -13,6 +13,10 @@
 
 Täglich: abgeschlossene Transfers mit geplanten Aufträgen abgleichen, Fehler prüfen und Alter von Backup und Wiederherstellungstest getrennt kontrollieren. Wöchentlich: freien Speicher, Zugriffsregeln, Zertifikate und ablaufende Tokens prüfen. Nach Änderungen je einen erlaubten und gesperrten Vorgang testen.
 
+
+## Benutzerkonto abnehmen
+
+Lege ein Testkonto vom Typ Benutzer an. Melde dich in einem privaten Fenster an und prüfe, dass keine Benutzerverwaltung verfügbar ist. Deaktiviere das Konto im Administratorfenster und prüfe eine neue Anmeldung. Sie muss scheitern.
 
 ---
 

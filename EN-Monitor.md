@@ -2,7 +2,7 @@
 
 # Transfers, monitoring and syslog
 
-![Transfers, monitoring and syslog](https://raw.githubusercontent.com/Erdnuss3003/helenatrix/5f28649a21b9f933df9b9e30e233ec07faba7776/docs/screenshots/transfers.png)
+![Transfers, monitoring and syslog](https://raw.githubusercontent.com/wiki/Erdnuss3003/helenatrix/images/en-transfers.png)
 
 **Live:** follow protocol, direction, client, transferred bytes, progress, speed and start time. If the total size is unknown, use the byte counter. **History:** look for matching completion or failure. A successful login is not a successful upload.
 
@@ -16,6 +16,12 @@ The dashboard shows five minutes of service metrics, not all host activity. Comp
 
 3. For recurring checks use an external client with a dedicated test storage and a small file. Compare checksums, latency and error rate. Alert on repeated failures or missed backups. No integrated load-test client is required.
 
+
+## Verify log delivery
+
+![Verify log delivery](https://raw.githubusercontent.com/wiki/Erdnuss3003/helenatrix/images/en-syslog.png)
+
+Record the time and send a test message. Search the receiver by sender and time window. If missing, compare destination port, transport and time zone. Then check whether a real test transfer can also be traced at the destination.
 
 ---
 

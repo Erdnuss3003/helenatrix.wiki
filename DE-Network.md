@@ -23,6 +23,12 @@ Die Tabelle nennt Vorgaben, keine pauschalen Firewallfreigaben. Erlaube nur ben�
 Bei einem Reverse Proxy öffentlichen Host, Port, Schema, Umleitungen und Uploadgrenzen prüfen. Port 8081 nie weiterleiten. HTTPS und FTPS haben getrennte Zertifikate.
 
 
+## HTTPS vom Arbeitsplatz testen
+
+![HTTPS vom Arbeitsplatz testen](https://raw.githubusercontent.com/wiki/Erdnuss3003/helenatrix/images/de-https.png)
+
+Notiere vor der Umstellung Hostnamen und Zielport. Prüfe, ob der Name im Zertifikat steht. Öffne anschließend die neue HTTPS-Adresse mit Port in einem zweiten Fenster. Bei Zeitüberschreitung prüfe zuerst Firewall und Listener, bei Zertifikatswarnungen Namen und Vertrauenskette.
+
 ---
 
 [Installation mit Docker](https://github.com/Erdnuss3003/helenatrix/wiki/DE-Install) · [Dateimanager und Speicher](https://github.com/Erdnuss3003/helenatrix/wiki/DE-Files)

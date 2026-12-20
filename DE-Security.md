@@ -16,6 +16,12 @@ Verwaltungs- und Geräteverkehr trennen. SFTP oder FTPS mit geprüften Schlüsse
 Zeitzone, Version, Symptome und betroffene Protokolle notieren. Zugriff eingrenzen, Nachweise sichern und betroffene Zugangsdaten austauschen. Administratoren können /support.php direkt öffnen; der Menüeintrag entfällt. Vorschau und heruntergeladenes Archiv manuell prüfen. Keine Secrets, internen Adressen oder privaten Logs in öffentliche Issues stellen.
 
 
+## Störung eingrenzen
+
+![Störung eingrenzen](https://raw.githubusercontent.com/wiki/Erdnuss3003/helenatrix/images/de-index.png)
+
+Notiere Zeitpunkt, Dienststatus und aktive Transfers. Vergleiche den letzten Backup-Zeitpunkt mit dem letzten erfolgreichen Wiederherstellungstest. Ein älterer Test bestätigt kein neueres Archiv. Entferne vor der Weitergabe von Screenshots interne Namen und Adressen.
+
 ---
 
 [Updates und Migration](https://github.com/Erdnuss3003/helenatrix/wiki/DE-Upgrade) · [API-Beispiele und Authentifizierung](https://github.com/Erdnuss3003/helenatrix/wiki/DE-API)

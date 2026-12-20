@@ -23,6 +23,12 @@ The table lists defaults, not a firewall allowlist. Open only required services 
 With a reverse proxy verify the public host, port and scheme, redirects and upload limits. Never forward port 8081. Web TLS and FTPS certificates are separate.
 
 
+## Test HTTPS from your workstation
+
+![Test HTTPS from your workstation](https://raw.githubusercontent.com/wiki/Erdnuss3003/helenatrix/images/en-https.png)
+
+Record the hostname and target port before switching. Check the name against the certificate. Open the new HTTPS URL including the port in a second window. For a timeout check the firewall and listener first; for certificate warnings check the name and chain of trust.
+
 ---
 
 [Install with Docker](https://github.com/Erdnuss3003/helenatrix/wiki/EN-Install) · [File manager and storage](https://github.com/Erdnuss3003/helenatrix/wiki/EN-Files)

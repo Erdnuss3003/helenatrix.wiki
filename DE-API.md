@@ -36,6 +36,12 @@ curl -fsS -H "Authorization: Bearer $HELENATRIX_TOKEN" "$base/backups"
 401: Token fehlt, abgelaufen oder inaktiv. 403: Recht oder Besitzerrolle fehlt. 404: Methode und Pfad prüfen. 413: Inhalt zu groß. 428: Bestätigung oder Idempotenzschlüssel fehlt. 409: Konflikt oder wiederholter Schlüssel. 429: mehr als 600 Anfragen pro Token und Minute; Retry-After beachten. Destruktive Aktionen nicht blind wiederholen.
 
 
+## Lesetoken testen
+
+![Lesetoken testen](https://raw.githubusercontent.com/wiki/Erdnuss3003/helenatrix/images/de-token.png)
+
+Vergib für eine Statusabfrage nur `system:read` und ein Ablaufdatum. Teste `GET system/status`. Prüfe danach mit demselben Token, dass `GET users` keine Benutzerdaten liefert. Deaktiviere das Testtoken nach Abschluss.
+
 ---
 
 [Sicherheit und Fehlerbehebung](https://github.com/Erdnuss3003/helenatrix/wiki/DE-Security) · [API-Endpunkte und Berechtigungen](https://github.com/Erdnuss3003/helenatrix/wiki/DE-Routes)

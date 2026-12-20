@@ -2,7 +2,7 @@
 
 # Dateimanager und Speicher
 
-![Dateimanager und Speicher](https://raw.githubusercontent.com/Erdnuss3003/helenatrix/5f28649a21b9f933df9b9e30e233ec07faba7776/docs/screenshots/files.png)
+![Dateimanager und Speicher](https://raw.githubusercontent.com/wiki/Erdnuss3003/helenatrix/images/de-files.png)
 
 1. Unter Dateien → Storages verwalten eine eindeutige, dauerhafte ID wie firmware, einen Anzeigenamen und eine Beschreibung vergeben. Regeln und Konten verweisen auf die ID, die Auswahl zeigt den Namen.
 
@@ -14,6 +14,12 @@
 
 Vor Umbenennen, Löschen oder Pfadwechsel geplante Abrufe und Kontenverzeichnisse prüfen. Dateien sichern, Schreibzugriffe pausieren und Inhalte am neuen Ort kontrollieren. Eine Pfadänderung nicht als Datenumzug voraussetzen.
 
+
+## Speicher für eingehende Dateien
+
+![Speicher für eingehende Dateien](https://raw.githubusercontent.com/wiki/Erdnuss3003/helenatrix/images/de-storage.png)
+
+Vergib eine eindeutige ID, etwa eingang, und einen Anzeigenamen. Wähle einen persistent eingebundenen Pfad. Für neue Dateien ohne Ersetzen bestehender Dateien lasse Schreibschutz und Überschreiben ausgeschaltet. Speichere, wähle den Speicher oben aus und lade eine kleine Testdatei hoch. Prüfe Dateiname und belegten Platz nach dem Aktualisieren.
 
 ---
 

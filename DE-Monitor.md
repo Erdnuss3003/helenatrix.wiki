@@ -2,7 +2,7 @@
 
 # Transfers, Monitoring und Syslog
 
-![Transfers, Monitoring und Syslog](https://raw.githubusercontent.com/Erdnuss3003/helenatrix/5f28649a21b9f933df9b9e30e233ec07faba7776/docs/screenshots/transfers.png)
+![Transfers, Monitoring und Syslog](https://raw.githubusercontent.com/wiki/Erdnuss3003/helenatrix/images/de-transfers.png)
 
 **Live:** Protokoll, Richtung, Client, übertragene Bytes, Fortschritt, Geschwindigkeit und Startzeit verfolgen. Bei unbekannter Gesamtgröße den Bytezähler verwenden. **Historie:** zugehörigen Abschluss oder Fehler suchen. Eine erfolgreiche Anmeldung ist noch kein erfolgreicher Upload.
 
@@ -16,6 +16,12 @@ Das Dashboard zeigt fünf Minuten Dienstmetriken, nicht die gesamte Hostlast. Ve
 
 3. Für regelmäßige Kontrollen externen Client, separaten Testspeicher und kleine Datei nutzen. Prüfsummen, Laufzeit und Fehlerrate vergleichen. Wiederholte Fehler oder verpasste Sicherungen melden. Ein integrierter Lasttestclient ist nicht erforderlich.
 
+
+## Protokollierung nachweisen
+
+![Protokollierung nachweisen](https://raw.githubusercontent.com/wiki/Erdnuss3003/helenatrix/images/de-syslog.png)
+
+Notiere die Uhrzeit und sende eine Testmeldung. Suche am Empfänger nach Absender und Zeitfenster. Vergleiche bei fehlender Meldung Zielport, Transport und Zeitzone. Prüfe danach, ob auch ein echter Testtransfer am Ziel nachvollziehbar ist.
 
 ---
 

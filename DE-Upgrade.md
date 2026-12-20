@@ -25,6 +25,12 @@ docker compose -f compose.aio.yaml ps
 Die alte Drei-Container-Installation nutzt getrennte Volumes. Ihre Datenbank nicht als /data einhängen. Export, Schemavergleich, Import und Abnahme gesondert planen. Eine allgemeine direkte Migration ist nicht zugesichert.
 
 
+## Freigabekriterien vor dem Update
+
+![Freigabekriterien vor dem Update](https://raw.githubusercontent.com/wiki/Erdnuss3003/helenatrix/images/de-backups.png)
+
+Notiere die laufende Image-ID und den Volumenamen. Erstelle eine Sicherung, prüfe sie und kopiere sie vom Host. Brich bei fehlgeschlagener Prüfung ab. Prüfe nach dem Wechsel Anmeldung, Speicher und einen Download mit bekannter Prüfsumme.
+
 ---
 
 [Sicherung und Wiederherstellung](https://github.com/Erdnuss3003/helenatrix/wiki/DE-Backup) · [Sicherheit und Fehlerbehebung](https://github.com/Erdnuss3003/helenatrix/wiki/DE-Security)

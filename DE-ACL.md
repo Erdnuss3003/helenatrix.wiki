@@ -2,7 +2,7 @@
 
 # Zugriffsregeln und erster Transfer
 
-![Zugriffsregeln und erster Transfer](https://raw.githubusercontent.com/Erdnuss3003/helenatrix/5f28649a21b9f933df9b9e30e233ec07faba7776/docs/screenshots/acl.png)
+![Zugriffsregeln und erster Transfer](https://raw.githubusercontent.com/wiki/Erdnuss3003/helenatrix/images/de-acl.png)
 
 **Der erste Treffer entscheidet. Ohne Treffer wird blockiert.** Unter Dateien spezielle Regeln vor allgemeine setzen. Priorität am Griff verschieben, speichern und Reihenfolge nach erneutem Öffnen prüfen.
 
@@ -20,6 +20,10 @@ sha256sum hello.txt received.txt
 
 2. curl mit TFTP-Unterstützung verwenden. Original und Download vergleichen und Transfers prüfen. Von einem nicht erlaubten Testgerät wiederholen: Es darf die Datei nicht erhalten. Andernfalls übergeordnete Freigaben und NAT prüfen.
 
+
+## Ausnahme vor Netzfreigabe
+
+Sperre zuerst den TFTP-Download für 192.0.2.25. Erlaube darunter den Download für 192.0.2.0/24 auf demselben Speicher. Speichere und kontrolliere die Reihenfolge. Im Testnetz muss .25 scheitern und .26 dieselbe Datei erhalten. Ersetze beide Beispieladressen durch die tatsächlichen Quellen.
 
 ---
 

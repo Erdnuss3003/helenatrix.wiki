@@ -76,6 +76,12 @@ Sende **X-Helenatrix-Confirm** mit dem passenden Wert und pro beabsichtigtem Vor
 Mit action create neu sichern, mit verify und name prüfen, mit restore und name wiederherstellen. Ein Monitoring-Token benötigt keine Wiederherstellungsrechte.
 
 
+## Backup-Auftrag zuordnen
+
+![Backup-Auftrag zuordnen](https://raw.githubusercontent.com/wiki/Erdnuss3003/helenatrix/images/de-backups.png)
+
+Vergleiche nach dem Start den Status aus `GET backups/operation` mit dem Hintergrundauftrag in der Oberfläche. Prüfe erst nach Abschluss den neuen Archivnamen in der Liste. Bei einem Timeout zuerst den Status abrufen, bevor du den Auftrag erneut sendest.
+
 ---
 
 [API-Beispiele und Authentifizierung](https://github.com/Erdnuss3003/helenatrix/wiki/DE-API)

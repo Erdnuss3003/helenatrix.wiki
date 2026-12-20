@@ -24,6 +24,30 @@ Für SFTP Host, Port, Benutzer, Zielpfad, privaten Schlüssel, Timeout und gepr�
 Schreibzugriffe pausieren, aktuellen Stand sichern und vertrauenswürdiges Archiv zuerst isoliert testen. Unter Backups exakten Dateinamen wählen, prüfen und Wiederherstellen erst im Wartungsfenster bestätigen. Unterbrechung einplanen. Anmeldung, Benutzer, Rollen, Storage-IDs, ACL-Reihenfolge, Dateiprüfsummen, Dienste und vollständigen Transfer prüfen. Bei Fehler beide Stände erhalten und Auftragsprotokoll vor erneutem Versuch auswerten.
 
 
+## Zeitplan kontrollieren
+
+![Zeitplan kontrollieren](https://raw.githubusercontent.com/wiki/Erdnuss3003/helenatrix/images/de-schedule.png)
+
+Plane das Backup außerhalb der Hauptlast und den Wiederherstellungstest danach. Vergleiche nach dem ersten Lauf Zeitstempel und Dateigröße mit dem erwarteten Zeitfenster. Prüfe beide Ergebnisse separat.
+
+## Eingebundene Freigabe
+
+![Eingebundene Freigabe](https://raw.githubusercontent.com/wiki/Erdnuss3003/helenatrix/images/de-mounted.png)
+
+Prüfe bei SMB oder NFS zuerst auf dem Host, ob die richtige Freigabe eingehängt ist. Kontrolliere nach dem Lauf direkt auf dem NAS, ob das Archiv dort liegt. Ein lokaler Ordner mit gleichem Namen reicht als Nachweis nicht aus.
+
+## Externe Kopie per SFTP
+
+![Externe Kopie per SFTP](https://raw.githubusercontent.com/wiki/Erdnuss3003/helenatrix/images/de-offsite.png)
+
+Prüfe den Hostschlüssel, teste die Verbindung und übertrage ein Testarchiv. Vergleiche den Dateinamen und die Größe am Ziel. Bewahre die Passphrase getrennt vom Archiv auf.
+
+## Archiv auswählen
+
+![Archiv auswählen](https://raw.githubusercontent.com/wiki/Erdnuss3003/helenatrix/images/de-backups.png)
+
+Wähle anhand von Datum und Dateiname den gewünschten Stand. Nutze zuerst **Prüfen**. Teste die Wiederherstellung auf einer isolierten Instanz und vergleiche Benutzer, ACL-Reihenfolge, Speicher und eine bekannte Datei mit dem Ausgangszustand.
+
 ---
 
 [Transfers, Monitoring und Syslog](https://github.com/Erdnuss3003/helenatrix/wiki/DE-Monitor) · [Updates und Migration](https://github.com/Erdnuss3003/helenatrix/wiki/DE-Upgrade)

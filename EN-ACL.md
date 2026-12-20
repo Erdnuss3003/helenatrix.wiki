@@ -2,7 +2,7 @@
 
 # Access rules and first transfer
 
-![Access rules and first transfer](https://raw.githubusercontent.com/Erdnuss3003/helenatrix/5f28649a21b9f933df9b9e30e233ec07faba7776/docs/screenshots/acl.png)
+![Access rules and first transfer](https://raw.githubusercontent.com/wiki/Erdnuss3003/helenatrix/images/en-acl.png)
 
 **First match wins. No match means deny.** In Files, create rules from specific to general. Drag the handle to change priority. Save and reopen the page to confirm the order.
 
@@ -20,6 +20,10 @@ sha256sum hello.txt received.txt
 
 2. Use a curl build with TFTP support. Compare the original with the downloaded file and check Transfers. Repeat from a non-matching test device: it must not receive the file. If it does, inspect broader rules and NAT.
 
+
+## Exception before a subnet rule
+
+Deny TFTP downloads from 192.0.2.25 first. Below it allow downloads from 192.0.2.0/24 on the same storage. Save and check the order. In the test network .25 must fail while .26 receives the same file. Substitute actual source addresses.
 
 ---
 

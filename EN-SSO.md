@@ -15,6 +15,12 @@ SSO applies to the web console, not transfer clients. Keep a working local admin
 Check clock, issuer, certificate trust, callback and claims separately. A provider change can change the issuer/subject pair; do not assume accounts are merged by email. Never include a real token or secret in a support request.
 
 
+## Verify role mapping
+
+![Verify role mapping](https://raw.githubusercontent.com/wiki/Erdnuss3003/helenatrix/images/en-sso.png)
+
+Keep a local administrator session open. In a private window test a regular user first, then the intended administrator group. If login succeeds but the role is wrong, compare the claim name, group path and synchronization settings. Start a fresh login after each change.
+
 ---
 
 [Users and administration](https://github.com/Erdnuss3003/helenatrix/wiki/EN-Users) · [Transfers, monitoring and syslog](https://github.com/Erdnuss3003/helenatrix/wiki/EN-Monitor)

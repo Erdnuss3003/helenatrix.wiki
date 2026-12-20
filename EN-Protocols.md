@@ -30,6 +30,24 @@ sftp -P 2222 operator@files.example.org
 Test directory listing, download and upload only as permitted. A list operation needs its own ACL permission. If the fingerprint changes unexpectedly, stop and verify server identity. Outgoing SFTP backup copies are configured separately.
 
 
+## TFTP: check service and access separately
+
+![TFTP: check service and access separately](https://raw.githubusercontent.com/wiki/Erdnuss3003/helenatrix/images/en-tftp.png)
+
+Check the bind address and UDP port. Request a known file from the permitted network. If downloads work but uploads fail, check upload enablement, the upload ACL and target write protection.
+
+## FTPS: login and data channel
+
+![FTPS: login and data channel](https://raw.githubusercontent.com/wiki/Erdnuss3003/helenatrix/images/en-ftp.png)
+
+Verify the certificate in the client and list a directory after login. If only listing stalls, compare the passive port range with the firewall rules. Transfer a small file and compare sizes.
+
+## SFTP: verify server identity
+
+![SFTP: verify server identity](https://raw.githubusercontent.com/wiki/Erdnuss3003/helenatrix/images/en-sftp.png)
+
+Confirm the SSH host key fingerprint with the administrator over an independent channel. Reconnect after a restart. If the key changes unexpectedly, stop and check host key persistence.
+
 ---
 
 [Access rules and first transfer](https://github.com/Erdnuss3003/helenatrix/wiki/EN-ACL) · [Users and administration](https://github.com/Erdnuss3003/helenatrix/wiki/EN-Users)

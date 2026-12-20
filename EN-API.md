@@ -36,6 +36,12 @@ curl -fsS -H "Authorization: Bearer $HELENATRIX_TOKEN" "$base/backups"
 401: token missing, expired or inactive. 403: scope or owner role insufficient. 404: check method and route. 413: body too large. 428: confirmation or idempotency key missing. 409: conflict or repeated key. 429: more than 600 requests per token per minute; respect Retry-After. Do not blindly retry destructive requests.
 
 
+## Test a read-only token
+
+![Test a read-only token](https://raw.githubusercontent.com/wiki/Erdnuss3003/helenatrix/images/en-token.png)
+
+For a status check grant only `system:read` and set an expiry date. Test `GET system/status`. With the same token verify that `GET users` returns no user data. Disable the test token when done.
+
 ---
 
 [Security and troubleshooting](https://github.com/Erdnuss3003/helenatrix/wiki/EN-Security) · [API routes and permissions](https://github.com/Erdnuss3003/helenatrix/wiki/EN-Routes)

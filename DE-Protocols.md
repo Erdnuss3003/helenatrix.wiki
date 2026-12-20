@@ -30,6 +30,24 @@ sftp -P 2222 operator@files.example.org
 Auflisten, Download und Upload gemäß Freigaben testen. Für die Verzeichnisliste ist ein eigenes ACL-Recht nötig. Bei unerwartetem Fingerabdruckwechsel abbrechen und Identität klären. Ausgehende SFTP-Sicherungskopien werden getrennt eingerichtet.
 
 
+## TFTP: Dienst und Zugriff getrennt prüfen
+
+![TFTP: Dienst und Zugriff getrennt prüfen](https://raw.githubusercontent.com/wiki/Erdnuss3003/helenatrix/images/de-tftp.png)
+
+Prüfe Bind-Adresse und UDP-Port. Teste eine bekannte Datei aus dem erlaubten Netz. Funktioniert der Download, aber kein Upload, prüfe Upload-Freigabe, ACL für Upload und Schreibschutz des Ziels.
+
+## FTPS: Anmeldung und Datenkanal
+
+![FTPS: Anmeldung und Datenkanal](https://raw.githubusercontent.com/wiki/Erdnuss3003/helenatrix/images/de-ftp.png)
+
+Prüfe im Client das Zertifikat und liste nach der Anmeldung ein Verzeichnis auf. Hängt nur die Auflistung, vergleiche den passiven Portbereich mit den Firewallregeln. Übertrage anschließend eine kleine Datei und vergleiche die Größe.
+
+## SFTP: Serveridentität prüfen
+
+![SFTP: Serveridentität prüfen](https://raw.githubusercontent.com/wiki/Erdnuss3003/helenatrix/images/de-sftp.png)
+
+Vergleiche den Fingerabdruck des SSH-Hostschlüssels über einen unabhängigen Kanal mit dem Administrator. Teste nach einem Neustart erneut. Bei unerwartetem Schlüsselwechsel brich ab und prüfe die Persistenz des Schlüssels.
+
 ---
 
 [Zugriffsregeln und erster Transfer](https://github.com/Erdnuss3003/helenatrix/wiki/DE-ACL) · [Benutzer und Administration](https://github.com/Erdnuss3003/helenatrix/wiki/DE-Users)

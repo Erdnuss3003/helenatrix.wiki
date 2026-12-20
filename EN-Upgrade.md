@@ -25,6 +25,12 @@ docker compose -f compose.aio.yaml ps
 The old three-container installation uses separate volumes. Do not attach its database as /data. Plan a separate export, schema comparison, import and acceptance test. No generic in-place migration is promised.
 
 
+## Pre-upgrade checks
+
+![Pre-upgrade checks](https://raw.githubusercontent.com/wiki/Erdnuss3003/helenatrix/images/en-backups.png)
+
+Record the running image ID and volume name. Create a backup, verify it and copy it off the host. Stop if verification fails. After upgrading check login, storage and a download with a known checksum.
+
 ---
 
 [Backup and recovery](https://github.com/Erdnuss3003/helenatrix/wiki/EN-Backup) · [Security and troubleshooting](https://github.com/Erdnuss3003/helenatrix/wiki/EN-Security)

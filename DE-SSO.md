@@ -15,6 +15,12 @@ SSO betrifft das Webinterface, nicht die Transferclients. Während der Einrichtu
 Uhrzeit, Issuer, Zertifikatsvertrauen, Callback und Claims getrennt prüfen. Ein Anbieterwechsel kann das Paar aus Issuer und Subject ändern; keine automatische Zusammenführung per E-Mail voraussetzen. Niemals echte Tokens oder Secrets in Supportanfragen aufnehmen.
 
 
+## Rollenzuordnung prüfen
+
+![Rollenzuordnung prüfen](https://raw.githubusercontent.com/wiki/Erdnuss3003/helenatrix/images/de-sso.png)
+
+Halte eine lokale Administratorsitzung offen. Teste in einem privaten Fenster zunächst einen normalen Benutzer, danach die vorgesehene Administratorgruppe. Stimmt die Rolle trotz erfolgreicher Anmeldung nicht, vergleiche Claim-Namen, Gruppenpfad und Synchronisierung. Teste nach jeder Änderung mit einer neuen Anmeldung.
+
 ---
 
 [Benutzer und Administration](https://github.com/Erdnuss3003/helenatrix/wiki/DE-Users) · [Transfers, Monitoring und Syslog](https://github.com/Erdnuss3003/helenatrix/wiki/DE-Monitor)
